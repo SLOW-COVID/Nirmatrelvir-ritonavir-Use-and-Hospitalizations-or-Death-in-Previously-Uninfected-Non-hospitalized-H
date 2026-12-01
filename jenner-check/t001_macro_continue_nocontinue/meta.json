@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_macro_continue_nocontinue",
+  "source_file": "Paxlovid.sas",
+  "source_blob_sha": "0ad878de9c613f115ac0c49b91be1e03a3632b74",
+  "source_commit": "c38eb6eda2656e638f37e5161cae3313be7e21c7",
+  "notes": "Their continue/nocontinue table-1 macros (PROC MEANS and PROC FREQ by group1), called on a mock 24-row cohort standing in for table01/table11; macro text unmodified."
+}

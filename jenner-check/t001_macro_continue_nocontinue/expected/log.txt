@@ -1,0 +1,135 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock cohort standing in for table01 / table11, which the repo does not include */
+5          data table01;
+6            length ScrSSN 8 group1 $7 age 8 bmi 8 sex $1 vacci 8;
+7            do i=1 to 24;
+8              ScrSSN=1000+i;
+9              group1=ifc(mod(i,3)=0,'NMV/r','Control');
+10             age=40+mod(i*7,35); bmi=20+mod(i*3,15); sex=ifc(mod(i,2)=0,'F','M'); vacci=mod(i,3);
+11             output;
+12           end;
+13           drop i;
+14         run;
+NOTE: DATA WORK.TABLE01
+
+
+NOTE: The data set WORK.TABLE01 has 24 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+15         data table11; set table01; if mod(ScrSSN,5)=0 then delete; run;
+NOTE: DATA WORK.TABLE11
+
+
+NOTE: There were 24 observations read from the data set WORK.TABLE01.
+NOTE: The data set WORK.TABLE11 has 20 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17         %macro continue(name);
+18         data table2;set table01;keep ScrSSN &name. group1;where &name. ne .;run;
+19         proc means data=table2 MAXDEC=1 n median p25 p75;var &name.;class group1;run;
+20         data table21;set table11;keep ScrSSN &name. group1;where &name. ne .;run;
+21         proc means data=table21 MAXDEC=1 n median p25 p75;var &name.;class group1;run;
+22         %mend continue;
+23
+24         %macro nocontinue(var);
+25         data table2;set table01;keep ScrSSN &var. group1;run;
+26         proc freq  data=table2;table &var.*group1 / norow nopercent;run;
+27         data table12;set table11;keep ScrSSN &var. group1;run;
+28         proc freq  data=table12;table &var.*group1 / norow nopercent;run;
+29         %mend nocontinue;
+30
+31         /* calls added for this bundle */
+32         %continue(age);
+NOTE: DATA WORK.TABLE2
+
+
+NOTE: There were 24 observations read from the data set WORK.TABLE01.
+      WHERE age not = .;
+NOTE: The data set WORK.TABLE2 has 24 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+NOTE: DATA WORK.TABLE21
+
+
+NOTE: There were 20 observations read from the data set WORK.TABLE11.
+      WHERE age not = .;
+NOTE: The data set WORK.TABLE21 has 20 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+33         %continue(bmi);
+NOTE: DATA WORK.TABLE2
+
+
+NOTE: There were 24 observations read from the data set WORK.TABLE01.
+      WHERE bmi not = .;
+NOTE: The data set WORK.TABLE2 has 24 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+NOTE: DATA WORK.TABLE21
+
+
+NOTE: There were 20 observations read from the data set WORK.TABLE11.
+      WHERE bmi not = .;
+NOTE: The data set WORK.TABLE21 has 20 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+34         %nocontinue(sex);
+NOTE: DATA WORK.TABLE2
+
+
+NOTE: There were 24 observations read from the data set WORK.TABLE01.
+NOTE: The data set WORK.TABLE2 has 24 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.TABLE12
+
+
+NOTE: There were 20 observations read from the data set WORK.TABLE11.
+NOTE: The data set WORK.TABLE12 has 20 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+35         %nocontinue(vacci);
+NOTE: DATA WORK.TABLE2
+
+
+NOTE: There were 24 observations read from the data set WORK.TABLE01.
+NOTE: The data set WORK.TABLE2 has 24 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: DATA WORK.TABLE12
+
+
+NOTE: There were 20 observations read from the data set WORK.TABLE11.
+NOTE: The data set WORK.TABLE12 has 20 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.

@@ -1,0 +1,138 @@
+                                                   The Jenner System               17:11 Tuesday, December 1, 2026     1
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : age
+
+                                       N
+                          group1     Obs     N          Median       25th Pctl       75th Pctl
+                          --------------------------------------------------------------------
+                          Control     16    16            54.0            47.0            61.0
+
+                          NMV/r        8     8            57.5            47.0            64.5
+                          --------------------------------------------------------------------
+
+                                                   The Jenner System               17:11 Tuesday, December 1, 2026     2
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : age
+
+                                       N
+                          group1     Obs     N          Median       25th Pctl       75th Pctl
+                          --------------------------------------------------------------------
+                          Control     13    13            54.0            54.0            61.0
+
+                          NMV/r        7     7            61.0            47.0            68.0
+                          --------------------------------------------------------------------
+
+                                                   The Jenner System               17:11 Tuesday, December 1, 2026     3
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : bmi
+
+                                       N
+                          group1     Obs     N          Median       25th Pctl       75th Pctl
+                          --------------------------------------------------------------------
+                          Control     16    16            26.0            23.0            29.0
+
+                          NMV/r        8     8            27.5            23.0            30.5
+                          --------------------------------------------------------------------
+
+                                                   The Jenner System               17:11 Tuesday, December 1, 2026     4
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : bmi
+
+                                       N
+                          group1     Obs     N          Median       25th Pctl       75th Pctl
+                          --------------------------------------------------------------------
+                          Control     13    13            26.0            26.0            29.0
+
+                          NMV/r        7     7            29.0            23.0            32.0
+                          --------------------------------------------------------------------
+
+                                                   The Jenner System               17:11 Tuesday, December 1, 2026     5
+
+                                                   The FREQ Procedure
+
+                                                 Table of sex by group1
+
+                                          sex       group1
+
+                                          Frequency|
+                                          Col Pct  |Control |NMV/r   |  Total
+                                          ---------+--------+--------+
+                                          F        |      8 |      4 |     12
+                                                   |  50.00 |  50.00 |
+                                          ---------+--------+--------+
+                                          M        |      8 |      4 |     12
+                                                   |  50.00 |  50.00 |
+                                          ---------+--------+--------+
+                                          Total          16        8       24
+
+                                                   The Jenner System               17:11 Tuesday, December 1, 2026     6
+
+                                                   The FREQ Procedure
+
+                                                 Table of sex by group1
+
+                                          sex       group1
+
+                                          Frequency|
+                                          Col Pct  |Control |NMV/r   |  Total
+                                          ---------+--------+--------+
+                                          F        |      6 |      4 |     10
+                                                   |  46.15 |  57.14 |
+                                          ---------+--------+--------+
+                                          M        |      7 |      3 |     10
+                                                   |  53.85 |  42.86 |
+                                          ---------+--------+--------+
+                                          Total          13        7       20
+
+                                                   The Jenner System               17:11 Tuesday, December 1, 2026     7
+
+                                                   The FREQ Procedure
+
+                                                Table of vacci by group1
+
+                                          vacci     group1
+
+                                          Frequency|
+                                          Col Pct  |Control |NMV/r   |  Total
+                                          ---------+--------+--------+
+                                                 0 |      0 |      8 |      8
+                                                   |   0.00 | 100.00 |
+                                          ---------+--------+--------+
+                                                 1 |      8 |      0 |      8
+                                                   |  50.00 |   0.00 |
+                                          ---------+--------+--------+
+                                                 2 |      8 |      0 |      8
+                                                   |  50.00 |   0.00 |
+                                          ---------+--------+--------+
+                                          Total          16        8       24
+
+                                                   The Jenner System               17:11 Tuesday, December 1, 2026     8
+
+                                                   The FREQ Procedure
+
+                                                Table of vacci by group1
+
+                                          vacci     group1
+
+                                          Frequency|
+                                          Col Pct  |Control |NMV/r   |  Total
+                                          ---------+--------+--------+
+                                                 0 |      0 |      7 |      7
+                                                   |   0.00 | 100.00 |
+                                          ---------+--------+--------+
+                                                 1 |      7 |      0 |      7
+                                                   |  53.85 |   0.00 |
+                                          ---------+--------+--------+
+                                                 2 |      6 |      0 |      6
+                                                   |  46.15 |   0.00 |
+                                          ---------+--------+--------+
+                                          Total          13        7       20
+

@@ -1,0 +1,68 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock analysis table standing in for table2, which the repo does not include */
+5          data table2;
+6            length group1 $7;
+7            call streaminit(7);
+8            do i=1 to 90;
+9              group1=ifc(mod(i,2)=0,'NMV/r','Control');
+10             age=30+mod(i*7,50);
+11             incident = (rand('uniform') < ifn(group1='NMV/r',0.35,0.5));
+12             output;
+13           end;
+14           drop i;
+15         run;
+NOTE: DATA WORK.TABLE2
+
+
+NOTE: The data set WORK.TABLE2 has 90 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+16
+17         %macro t2(where);
+18         data table;set table2;where &where.;run;
+19         proc freq data=table;
+20         title1 "&where.";
+21         table group1*incident/nocol norow nopercent riskdiff (CL=(WALD));
+22         run;
+23         proc genmod data=table;
+24                class group1 (ref="Control");
+25                model incident(event='1') = group1 / dist=binomial link=identity;
+26                lsmeans group1 / diff cl;
+27                run;
+28         %mend t2;
+29
+30         /* calls added for this bundle */
+31         %t2(age>=0);
+NOTE: DATA WORK.TABLE
+
+
+NOTE: There were 90 observations read from the data set WORK.TABLE2.
+      WHERE age>=0;
+NOTE: The data set WORK.TABLE has 90 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC GENMOD data=WORK.TABLE
+
+NOTE: Algorithm converged.
+32         %t2(age<60);
+NOTE: DATA WORK.TABLE
+
+
+NOTE: There were 54 observations read from the data set WORK.TABLE2.
+      WHERE age<60;
+NOTE: The data set WORK.TABLE has 54 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+NOTE: PROC GENMOD data=WORK.TABLE
+
+NOTE: Algorithm converged.
