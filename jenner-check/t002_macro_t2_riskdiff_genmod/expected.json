@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-01",
+  "_captured_run_id": "r_775eb0b5d577414a910a86c3180f8e65",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC GENMOD data=WORK.TABLE",
+    "NOTE: Algorithm converged.",
+    "NOTE: PROC FREQ statement used."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
